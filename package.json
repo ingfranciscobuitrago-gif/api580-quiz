@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>API 580 · RBI Exam Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════ */
+:root {
+  --ink:      #0a0e14;
+  --ink2:     #111720;
+  --plate:    #161d28;
+  --panel:    #1c2536;
+  --rim:      #243044;
+  --steel:    #2e3f58;
+  --muted:    #5a7392;
+  --dim:      #3d5470;
+  --text:     #c8d8ec;
+  --bright:   #eaf2ff;
+  --amber:    #f5a623;
+  --amber-lo: rgba(245,166,35,.12);
+  --amber-hi: rgba(245,166,35,.25);
+  --teal:     #00c8a8;
+  --teal-lo:  rgba(0,200,168,.10);
+  --red:      #e05c5c;
+  --red-lo:   rgba(224,92,92,.12);
+  --green:    #3dd68c;
+  --green-lo: rgba(61,214,140,.10);
+  --r:        10px;
+  --r-lg:     16px;
+  --shadow:   0 4px 24px rgba(0,0,0,.45);
+}
+
+/* ═══════════════════════════════════════════
+   RESET + BASE
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════════
+   UTILS
+═══════════════════════════════════════════ */
+.hidden { display: none !important; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 4px;
+  background: var(--rim); color: var(--muted);
+}
+.tag.amber { background: var(--amber-lo); color: var(--amber); }
+.tag.teal  { background: var(--teal-lo);  color: var(--teal); }
+.tag.green { background: var(--green-lo); color: var(--green); }
+.tag.red   { background: var(--red-lo);   color: var(--red); }
+
+/* ═══════════════════════════════════════════
+   SCREEN WRAPPER
+═══════════════════════════════════════════ */
+.screen {
+  width: 100%; max-width: 680px;
+  padding: 20px 16px 40px;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+/* ═══════════════════════════════════════════
+   TOAST / KICKED BANNER
+═══════════════════════════════════════════ */
+#toast {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  background: var(--red); color: #fff;
+  padding: 14px 20px;
+  text-align: center; font-size: .9rem; font-weight: 600;
+  transform: translateY(-100%);
+  transition: transform .35s ease;
+}
+#toast.show { transform: translateY(0); }
+
+/* ═══════════════════════════════════════════
+   LOGIN SCREEN
+═══════════════════════════════════════════ */
+#login-screen {
+  min-height: 100vh;
+  justify-content: center;
+}
+
+.login-lockup {
+  width: 100%;
+  background: var(--plate);
+  border: 1px solid var(--rim);
+  border-radius: var(--r-lg);
+  padding: 40px 28px 36px;
+  box-shadow: var(--shadow);
+}
+
+.login-badge {
+  width: 56px; height: 56px;
+  background: var(--amber-lo);
+  border: 1.5px solid var(--amber);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  margin: 0 auto 20px;
+}
+
+.login-title {
+  text-align: center;
+  font-size: 1.5rem; font-weight: 800;
+  color: var(--bright);
+  letter-spacing: -.02em;
+  margin-bottom: 4px;
+}
+.login-sub {
+  text-align: center;
+  font-size: .82rem; color: var(--muted);
+  margin-bottom: 32px;
+}
+
+.field-label {
+  font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 8px; display: block;
+}
+.key-input {
+  width: 100%;
+  background: var(--ink2);
+  border: 1.5px solid var(--steel);
+  border-radius: var(--r);
+  padding: 14px 18px;
+  color: var(--bright);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.15rem; font-weight: 600;
+  letter-spacing: .15em;
+  text-align: center;
+  outline: none;
+  transition: border-color .2s;
+  -webkit-appearance: none;
+}
+.key-input:focus { border-color: var(--amber); }
+.key-input::placeholder { color: var(--dim); letter-spacing: .05em; font-size: 1rem; }
+
+.btn-primary {
+  width: 100%; margin-top: 16px;
+  background: var(--amber);
+  color: #000; font-weight: 700; font-size: 1rem;
+  border: none; border-radius: var(--r);
+  padding: 15px;
+  cursor: pointer;
+  transition: opacity .15s, transform .1s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-primary:active { transform: scale(.98); }
+.btn-primary:disabled { opacity: .45; cursor: not-allowed; }
+
+.login-error {
+  margin-top: 12px;
+  min-height: 20px;
+  font-size: .84rem; color: var(--red);
+  text-align: center;
+}
+
+.login-divider {
+  margin: 28px 0 0;
+  display: flex; align-items: center; gap: 12px;
+  color: var(--dim); font-size: .78rem;
+}
+.login-divider::before, .login-divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--rim);
+}
+
+.device-note {
+  margin-top: 16px;
+  background: var(--ink2); border: 1px solid var(--rim);
+  border-radius: var(--r); padding: 12px 14px;
+  font-size: .78rem; color: var(--muted); line-height: 1.6;
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.device-note .icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+/* ═══════════════════════════════════════════
+   MENU SCREEN
+═══════════════════════════════════════════ */
+#menu-screen { padding-top: 0; }
+
+.topbar {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 0 24px;
+  border-bottom: 1px solid var(--rim);
+  margin-bottom: 24px;
+}
+.topbar-brand { display: flex; align-items: center; gap: 10px; }
+.topbar-brand .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 8px var(--teal);
+}
+.topbar-brand span { font-size: .82rem; font-weight: 600; color: var(--muted); }
+.topbar-brand strong { color: var(--bright); }
+.btn-logout {
+  background: none; border: 1px solid var(--rim);
+  color: var(--muted); border-radius: 8px;
+  padding: 7px 14px; font-size: .78rem; font-weight: 600;
+  cursor: pointer; transition: border-color .15s, color .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-logout:hover { border-color: var(--steel); color: var(--text); }
+
+.menu-heading {
+  width: 100%; margin-bottom: 6px;
+  font-size: 1.35rem; font-weight: 800; color: var(--bright);
+  letter-spacing: -.02em;
+}
+.menu-sub { font-size: .85rem; color: var(--muted); margin-bottom: 24px; width: 100%; }
+
+/* Mode cards */
+.mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin-bottom: 24px; }
+.mode-card {
+  background: var(--plate); border: 1.5px solid var(--rim);
+  border-radius: var(--r-lg); padding: 20px 18px;
+  cursor: pointer; transition: border-color .2s, background .2s;
+  -webkit-tap-highlight-color: transparent;
+  position: relative; overflow: hidden;
+}
+.mode-card::after {
+  content: ''; position: absolute; inset: 0;
+  background: var(--amber-lo); opacity: 0; transition: opacity .2s;
+}
+.mode-card:active::after { opacity: 1; }
+.mode-card.selected { border-color: var(--amber); background: var(--amber-lo); }
+.mode-card .mc-icon { font-size: 1.6rem; margin-bottom: 10px; }
+.mode-card h3 { font-size: .95rem; font-weight: 700; color: var(--bright); margin-bottom: 5px; }
+.mode-card p  { font-size: .75rem; color: var(--muted); line-height: 1.55; }
+.mode-card .mc-check {
+  position: absolute; top: 12px; right: 12px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--amber); display: flex; align-items: center; justify-content: center;
+  font-size: .7rem; opacity: 0; transition: opacity .15s;
+}
+.mode-card.selected .mc-check { opacity: 1; }
+
+/* Section picker */
+.card-block {
+  width: 100%; background: var(--plate); border: 1px solid var(--rim);
+  border-radius: var(--r-lg); padding: 18px 16px; margin-bottom: 16px;
+}
+.card-block-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 14px;
+}
+.card-block-title { font-size: .82rem; font-weight: 700; color: var(--bright); text-transform: uppercase; letter-spacing: .05em; }
+.btn-link {
+  background: none; border: none; color: var(--amber);
+  font-size: .78rem; font-weight: 600; cursor: pointer; padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.section-grid { display: flex; flex-direction: column; gap: 6px; }
+.sec-item {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--ink2); border: 1.5px solid transparent;
+  border-radius: 8px; padding: 10px 12px;
+  cursor: pointer; transition: border-color .15s, background .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.sec-item.on { border-color: var(--teal); background: var(--teal-lo); }
+.sec-checkbox {
+  width: 18px; height: 18px; border-radius: 5px; flex-shrink: 0;
+  border: 1.5px solid var(--steel);
+  background: var(--plate);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .65rem; color: transparent;
+  transition: all .15s;
+}
+.sec-item.on .sec-checkbox { background: var(--teal); border-color: var(--teal); color: #000; }
+.sec-name { font-size: .82rem; color: var(--text); flex: 1; line-height: 1.3; }
+.sec-count {
+  font-size: .72rem; color: var(--muted);
+  background: var(--ink); border-radius: 4px; padding: 2px 7px;
+  font-family: 'JetBrains Mono', monospace; flex-shrink: 0;
+}
+
+/* Qty slider */
+.qty-block { display: flex; flex-direction: column; gap: 10px; }
+.qty-row-top { display: flex; justify-content: space-between; align-items: center; }
+.qty-label { font-size: .82rem; color: var(--muted); }
+.qty-display {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .9rem; font-weight: 600; color: var(--amber);
+}
+input[type=range] {
+  width: 100%; accent-color: var(--amber);
+  height: 4px; cursor: pointer;
+}
+.qty-total { font-size: .78rem; color: var(--dim); text-align: right; }
+
+.start-btn {
+  width: 100%; margin-top: 8px;
+  background: var(--amber); color: #000;
+  font-weight: 800; font-size: 1.05rem;
+  border: none; border-radius: var(--r);
+  padding: 17px;
+  cursor: pointer;
+  transition: opacity .15s, transform .1s;
+  letter-spacing: .01em;
+  -webkit-tap-highlight-color: transparent;
+}
+.start-btn:active { transform: scale(.98); }
+
+/* ═══════════════════════════════════════════
+   QUIZ SCREEN
+═══════════════════════════════════════════ */
+#quiz-screen { padding-top: 0; }
+
+.quiz-header {
+  width: 100%; padding: 16px 0 12px;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 4px;
+}
+.quiz-counter { font-size: .82rem; color: var(--muted); }
+.quiz-counter strong { color: var(--amber); font-family: 'JetBrains Mono', monospace; }
+.btn-quit {
+  background: none; border: 1px solid var(--rim);
+  color: var(--muted); border-radius: 6px;
+  padding: 5px 12px; font-size: .75rem; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.prog-track {
+  width: 100%; height: 4px; background: var(--rim);
+  border-radius: 2px; overflow: hidden; margin-bottom: 20px;
+}
+.prog-fill {
+  height: 100%; background: var(--amber);
+  border-radius: 2px; transition: width .4s ease;
+}
+
+.q-card {
+  width: 100%;
+  background: var(--plate); border: 1px solid var(--rim);
+  border-radius: var(--r-lg); padding: 22px 18px 20px;
+  margin-bottom: 14px;
+}
+.q-section-tag { margin-bottom: 12px; }
+.q-text {
+  font-size: .97rem; line-height: 1.7; color: var(--bright);
+  font-weight: 500;
+}
+
+.opts { display: flex; flex-direction: column; gap: 9px; width: 100%; margin-bottom: 12px; }
+.opt {
+  display: flex; align-items: flex-start; gap: 12px;
+  background: var(--plate); border: 1.5px solid var(--rim);
+  border-radius: var(--r); padding: 14px 14px;
+  cursor: pointer; transition: border-color .15s, background .15s;
+  -webkit-tap-highlight-color: transparent;
+  text-align: left; width: 100%;
+}
+.opt:active:not(:disabled) { background: var(--panel); }
+.opt:disabled { cursor: default; }
+.opt-ltr {
+  flex-shrink: 0; width: 24px; height: 24px;
+  border-radius: 6px; border: 1.5px solid var(--steel);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .72rem; font-weight: 700; color: var(--muted);
+  transition: all .15s;
+}
+.opt-txt { font-size: .88rem; color: var(--text); line-height: 1.55; padding-top: 2px; }
+
+.opt.hover-state { border-color: var(--amber); background: var(--amber-lo); }
+.opt.hover-state .opt-ltr { border-color: var(--amber); color: var(--amber); }
+
+.opt.correct { border-color: var(--green); background: var(--green-lo); }
+.opt.correct .opt-ltr { background: var(--green); border-color: var(--green); color: #000; }
+.opt.correct .opt-txt { color: var(--bright); }
+
+.opt.wrong { border-color: var(--red); background: var(--red-lo); }
+.opt.wrong .opt-ltr { background: var(--red); border-color: var(--red); color: #fff; }
+
+.feedback-pill {
+  width: 100%; border-radius: 8px; padding: 12px 16px;
+  font-size: .88rem; font-weight: 600;
+  display: none; align-items: center; gap: 8px;
+  margin-bottom: 12px;
+}
+.feedback-pill.correct { background: var(--green-lo); color: var(--green); border: 1px solid rgba(61,214,140,.3); display: flex; }
+.feedback-pill.wrong   { background: var(--red-lo);   color: var(--red);   border: 1px solid rgba(224,92,92,.3);  display: flex; }
+
+.quiz-nav { display: flex; gap: 10px; width: 100%; }
+.btn-skip {
+  flex: 1; background: var(--panel); border: 1px solid var(--rim);
+  color: var(--muted); border-radius: var(--r);
+  padding: 14px; font-size: .9rem; font-weight: 600;
+  cursor: pointer; transition: border-color .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-next {
+  flex: 2; background: var(--amber); color: #000;
+  border: none; border-radius: var(--r);
+  padding: 14px; font-size: .9rem; font-weight: 700;
+  cursor: pointer; transition: opacity .15s;
+  display: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ═══════════════════════════════════════════
+   RESULT SCREEN
+═══════════════════════════════════════════ */
+#result-screen { padding-top: 24px; }
+
+.result-hero {
+  width: 100%; background: var(--plate); border: 1px solid var(--rim);
+  border-radius: var(--r-lg); padding: 32px 24px;
+  text-align: center; margin-bottom: 16px;
+}
+.result-emoji { font-size: 2.8rem; margin-bottom: 10px; }
+.result-pct {
+  font-size: 4.5rem; font-weight: 900; letter-spacing: -.04em;
+  line-height: 1;
+  font-family: 'JetBrains Mono', monospace;
+}
+.result-pct.pass { color: var(--green); }
+.result-pct.fail { color: var(--red); }
+.result-verdict { font-size: .9rem; color: var(--muted); margin-top: 6px; margin-bottom: 22px; }
+
+.stats-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.stat-box {
+  background: var(--ink2); border-radius: 10px; padding: 14px 10px;
+  text-align: center;
+}
+.stat-val { font-size: 1.7rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+.stat-val.g { color: var(--green); }
+.stat-val.r { color: var(--red); }
+.stat-val.m { color: var(--muted); }
+.stat-lbl { font-size: .7rem; color: var(--muted); margin-top: 3px; text-transform: uppercase; letter-spacing: .05em; }
+
+.section-breakdown { width: 100%; margin-bottom: 16px; }
+.breakdown-title {
+  font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--muted); margin-bottom: 10px;
+}
+.bk-row {
+  background: var(--plate); border: 1px solid var(--rim);
+  border-radius: 8px; padding: 12px 14px; margin-bottom: 6px;
+}
+.bk-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+.bk-name { font-size: .8rem; color: var(--text); }
+.bk-pct { font-size: .8rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.bk-bar { height: 4px; background: var(--rim); border-radius: 2px; }
+.bk-fill { height: 100%; border-radius: 2px; transition: width .6s ease; }
+
+.review-toggle {
+  width: 100%; background: var(--plate); border: 1px solid var(--rim);
+  color: var(--text); border-radius: var(--r);
+  padding: 14px; font-size: .9rem; font-weight: 600;
+  cursor: pointer; margin-bottom: 10px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.review-list { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.rv-item {
+  background: var(--plate); border-radius: var(--r);
+  border-left: 3px solid var(--rim); padding: 14px 14px;
+}
+.rv-item.c { border-left-color: var(--green); }
+.rv-item.w { border-left-color: var(--red); }
+.rv-item.s { border-left-color: var(--dim); }
+.rv-num { font-size: .72rem; color: var(--muted); margin-bottom: 5px; font-family: 'JetBrains Mono', monospace; }
+.rv-q { font-size: .83rem; color: var(--bright); margin-bottom: 8px; line-height: 1.5; }
+.rv-ans { display: flex; flex-direction: column; gap: 4px; }
+.rv-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: .75rem; border-radius: 5px; padding: 4px 10px;
+}
+.rv-chip.correct { background: var(--green-lo); color: var(--green); }
+.rv-chip.wrong   { background: var(--red-lo);   color: var(--red); }
+.rv-chip.skip    { background: var(--rim);       color: var(--muted); }
+
+.result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-top: 6px; }
+.btn-secondary {
+  background: var(--panel); border: 1px solid var(--rim);
+  color: var(--text); border-radius: var(--r);
+  padding: 14px; font-size: .88rem; font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-amber {
+  background: var(--amber); color: #000;
+  border: none; border-radius: var(--r);
+  padding: 14px; font-size: .88rem; font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE TWEAKS
+═══════════════════════════════════════════ */
+@media (min-width: 520px) {
+  .screen { padding: 24px 24px 48px; }
+  .login-lockup { padding: 48px 40px 44px; }
+  .q-text { font-size: 1.02rem; }
+  .opt-txt { font-size: .92rem; }
+  .mode-card h3 { font-size: 1rem; }
+  .mode-card p  { font-size: .8rem; }
+  .sec-name { font-size: .86rem; }
+}
+@media (min-width: 680px) {
+  .screen { padding-left: 0; padding-right: 0; }
+}
+@media (max-width: 359px) {
+  .mode-row { grid-template-columns: 1fr; }
+  .result-actions { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--ink2); }
+::-webkit-scrollbar-thumb { background: var(--steel); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div id="toast">⚠️ This key is already registered on another device.</div>
+
+<!-- ══════════════════════ LOGIN ══════════════════════ -->
+<div id="login-screen" class="screen">
+  <div class="login-lockup">
+    <div class="login-badge">🔬</div>
+    <h1 class="login-title">API 580 · RBI Prep</h1>
+    <p class="login-sub">Risk-Based Inspection · 500 exam questions</p>
+
+    <label class="field-label" for="key-input">Access key</label>
+    <input class="key-input" id="key-input" type="password"
+           placeholder="Enter your key" maxlength="12" autocomplete="off" autocorrect="off" spellcheck="false">
+    <button class="btn-primary" id="login-btn" onclick="doLogin()">Enter →</button>
+    <div class="login-error" id="login-err"></div>
+
+    <div class="login-divider">Device-locked access</div>
+    <div class="device-note">
+      <span class="icon">🔒</span>
+      <span>Your key is bound to this device on first use. It cannot be shared or used on another phone, tablet, or computer.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ MENU ══════════════════════ -->
+<div id="menu-screen" class="screen hidden">
+  <div class="topbar">
+    <div class="topbar-brand">
+      <div class="dot"></div>
+      <span>Logged in as <strong id="key-label">—</strong></span>
+    </div>
+    <button class="btn-logout" onclick="doLogout()">Log out</button>
+  </div>
+
+  <h2 class="menu-heading">Choose your mode</h2>
+  <p class="menu-sub">Select how you want to study, then pick your sections.</p>
+
+  <!-- Mode -->
+  <div class="mode-row">
+    <div class="mode-card" id="card-exam" onclick="selectMode('exam')">
+      <div class="mc-check">✓</div>
+      <div class="mc-icon">📝</div>
+      <h3>Exam</h3>
+      <p>No hints. Score revealed at the end — just like the real exam.</p>
+    </div>
+    <div class="mode-card" id="card-practice" onclick="selectMode('practice')">
+      <div class="mc-check">✓</div>
+      <div class="mc-icon">🧪</div>
+      <h3>Practice</h3>
+      <p>Instant feedback after each question so you learn as you go.</p>
+    </div>
+  </div>
+
+  <!-- Sections -->
+  <div class="card-block">
+    <div class="card-block-header">
+      <span class="card-block-title">Sections <span id="sel-count" class="tag teal" style="margin-left:6px;">0</span></span>
+      <span style="display:flex;gap:10px;">
+        <button class="btn-link" onclick="selectAll()">All</button>
+        <button class="btn-link" style="color:var(--muted);" onclick="clearAll()">None</button>
+      </span>
+    </div>
+    <div class="section-grid" id="section-grid"></div>
+  </div>
+
+  <!-- Qty -->
+  <div class="card-block">
+    <div class="qty-block">
+      <div class="qty-row-top">
+        <span class="qty-label">Questions per section</span>
+        <span class="qty-display mono" id="qty-val">3</span>
+      </div>
+      <input type="range" id="qty-slider" min="1" max="10" value="3"
+             oninput="onQtyChange(this.value)">
+      <div class="qty-total" id="qty-total"></div>
+    </div>
+  </div>
+
+  <button class="start-btn" onclick="startQuiz()">Start Quiz →</button>
+</div>
+
+<!-- ══════════════════════ QUIZ ══════════════════════ -->
+<div id="quiz-screen" class="screen hidden">
+  <div class="quiz-header">
+    <div class="quiz-counter">Q <strong id="q-num">1</strong> / <strong id="q-total">—</strong></div>
+    <div id="mode-badge" class="tag amber"></div>
+    <button class="btn-quit" onclick="abandonQuiz()">✕ Quit</button>
+  </div>
+
+  <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+
+  <div class="q-card">
+    <div class="q-section-tag"><span class="tag" id="q-sec-tag"></span></div>
+    <div class="q-text" id="q-text"></div>
+  </div>
+
+  <div class="opts" id="opts-container"></div>
+  <div class="feedback-pill" id="feedback-pill"></div>
+
+  <div class="quiz-nav">
+    <button class="btn-skip" id="btn-skip" onclick="nextQ()">Skip</button>
+    <button class="btn-next" id="btn-next" onclick="nextQ()">Next →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════ RESULTS ══════════════════════ -->
+<div id="result-screen" class="screen hidden">
+
+  <div class="result-hero">
+    <div class="result-emoji" id="r-emoji"></div>
+    <div class="result-pct" id="r-pct"></div>
+    <div class="result-verdict" id="r-verdict"></div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val g" id="r-correct"></div><div class="stat-lbl">Correct</div></div>
+      <div class="stat-box"><div class="stat-val r" id="r-wrong"></div><div class="stat-lbl">Wrong</div></div>
+      <div class="stat-box"><div class="stat-val m" id="r-skip"></div><div class="stat-lbl">Skipped</div></div>
+    </div>
+  </div>
+
+  <div class="section-breakdown">
+    <div class="breakdown-title">Results by section</div>
+    <div id="breakdown-list"></div>
+  </div>
+
+  <button class="review-toggle" id="review-toggle-btn" onclick="toggleReview()">📋 Review answers</button>
+
+  <div id="review-wrap" class="hidden">
+    <div class="review-list" id="review-list"></div>
+  </div>
+
+  <div class="result-actions">
+    <button class="btn-secondary" onclick="goMenu()">↩ Menu</button>
+    <button class="btn-amber" onclick="startQuiz()">Retry same →</button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════
+   DEVICE ID  — fingerprint this browser/device
+══════════════════════════════════════════════ */
+function getDeviceId() {
+  let id = localStorage.getItem('_did');
+  if (!id) {
+    const arr = new Uint8Array(18);
+    crypto.getRandomValues(arr);
+    id = Array.from(arr).map(b => b.toString(16).padStart(2,'0')).join('');
+    localStorage.setItem('_did', id);
+  }
+  return id;
+}
+const DEVICE_ID = getDeviceId();
+
+/* ══════════════════════════════════════════════
+   STATE
+══════════════════════════════════════════════ */
+let SESSION = { key: null, token: null };
+let QUESTIONS = [];
+let quizQs = [], userAns = [], curIdx = 0, answered = false;
+let quizMode = null, selSections = new Set();
+let verifyTimer = null;
+
+/* ══════════════════════════════════════════════
+   SCREENS
+══════════════════════════════════════════════ */
+const screens = ['login-screen','menu-screen','quiz-screen','result-screen'];
+function showScreen(id) { screens.forEach(s => { document.getElementById(s).classList[s===id?'remove':'add']('hidden'); }); }
+
+/* ══════════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════════ */
+function showToast(msg, duration=4000) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), duration);
+}
+
+/* ══════════════════════════════════════════════
+   LOGIN
+══════════════════════════════════════════════ */
+document.getElementById('key-input').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+
+async function doLogin() {
+  const btn = document.getElementById('login-btn');
+  const err = document.getElementById('login-err');
+  const key = document.getElementById('key-input').value.trim();
+  btn.disabled = true; btn.textContent = 'Checking…'; err.textContent = '';
+  try {
+    const res = await fetch('/api/login', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ key, deviceId: DEVICE_ID })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Error');
+    SESSION = { key: data.key, token: data.token };
+    sessionStorage.setItem('_s', JSON.stringify(SESSION));
+    await loadQuestions();
+    showScreen('menu-screen');
+    document.getElementById('key-label').textContent = data.key;
+    buildSections();
+    startPolling();
+  } catch(e) {
+    err.textContent = e.message;
+    document.getElementById('key-input').value = '';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Enter →';
+  }
+}
+
+async function doLogout(silent=false) {
+  stopPolling();
+  if (SESSION.key && !silent) {
+    await fetch('/api/logout', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({...SESSION, deviceId: DEVICE_ID}) }).catch(()=>{});
+  }
+  SESSION = { key:null, token:null };
+  sessionStorage.removeItem('_s');
+  quizMode = null; selSections.clear();
+  document.getElementById('key-input').value = '';
+  document.getElementById('login-err').textContent = '';
+  showScreen('login-screen');
+}
+
+/* ══════════════════════════════════════════════
+   SESSION POLLING
+══════════════════════════════════════════════ */
+function startPolling() {
+  verifyTimer = setInterval(async () => {
+    try {
+      const res = await fetch('/api/verify', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({...SESSION, deviceId: DEVICE_ID})
+      });
+      const d = await res.json();
+      if (!d.valid) { stopPolling(); showToast('Session expired — please log in again.'); setTimeout(() => doLogout(true), 3500); }
+    } catch(_) {}
+  }, 30000);
+}
+function stopPolling() { if(verifyTimer){ clearInterval(verifyTimer); verifyTimer=null; } }
+
+/* ══════════════════════════════════════════════
+   QUESTIONS
+══════════════════════════════════════════════ */
+async function loadQuestions() {
+  if (QUESTIONS.length) return;
+  const r = await fetch('/questions.json');
+  QUESTIONS = await r.json();
+}
+
+/* ══════════════════════════════════════════════
+   MENU
+══════════════════════════════════════════════ */
+const SECTIONS = [];
+const SEC_COUNT = {};
+
+function buildSections() {
+  if (SECTIONS.length) return;
+  QUESTIONS.forEach(q => { if(!SECTIONS.includes(q.s)) SECTIONS.push(q.s); SEC_COUNT[q.s]=(SEC_COUNT[q.s]||0)+1; });
+  const grid = document.getElementById('section-grid');
+  grid.innerHTML = '';
+  SECTIONS.forEach(s => {
+    const el = document.createElement('div');
+    el.className = 'sec-item'; el.dataset.s = s;
+    el.innerHTML = `<div class="sec-checkbox">✓</div><span class="sec-name">${s}</span><span class="sec-count">${SEC_COUNT[s]}</span>`;
+    el.onclick = () => toggleSec(s, el);
+    grid.appendChild(el);
+  });
+  updateQtyLabel();
+}
+
+function toggleSec(s, el) {
+  if(selSections.has(s)){ selSections.delete(s); el.classList.remove('on'); }
+  else { selSections.add(s); el.classList.add('on'); }
+  document.getElementById('sel-count').textContent = selSections.size;
+  updateQtyLabel();
+}
+function selectAll() {
+  document.querySelectorAll('.sec-item').forEach(el => { el.classList.add('on'); selSections.add(el.dataset.s); });
+  document.getElementById('sel-count').textContent = selSections.size; updateQtyLabel();
+}
+function clearAll() {
+  document.querySelectorAll('.sec-item').forEach(el => { el.classList.remove('on'); });
+  selSections.clear(); document.getElementById('sel-count').textContent = 0; updateQtyLabel();
+}
+
+function onQtyChange(v) {
+  document.getElementById('qty-val').textContent = v; updateQtyLabel();
+}
+function updateQtyLabel() {
+  const qty = parseInt(document.getElementById('qty-slider').value);
+  const total = selSections.size * qty;
+  document.getElementById('qty-total').textContent = total ? `${selSections.size} section${selSections.size!==1?'s':''} × ${qty} = ${total} questions` : '';
+}
+
+function selectMode(m) {
+  quizMode = m;
+  document.getElementById('card-exam').classList[m==='exam'?'add':'remove']('selected');
+  document.getElementById('card-practice').classList[m==='practice'?'add':'remove']('selected');
+}
+
+/* ══════════════════════════════════════════════
+   QUIZ
+══════════════════════════════════════════════ */
+let lastQs = [];
+
+function startQuiz() {
+  if (!quizMode) { alert('Select Exam or Practice mode first.'); return; }
+  if (!selSections.size) { alert('Select at least one section.'); return; }
+  const qty = parseInt(document.getElementById('qty-slider').value);
+  quizQs = [];
+  selSections.forEach(sec => {
+    const pool = QUESTIONS.filter(q => q.s === sec);
+    quizQs.push(...shuffle([...pool]).slice(0, qty));
+  });
+  quizQs = shuffle(quizQs);
+  lastQs = quizQs;
+  userAns = new Array(quizQs.length).fill(null);
+  curIdx = 0;
+  document.getElementById('q-total').textContent = quizQs.length;
+  document.getElementById('mode-badge').textContent = quizMode === 'exam' ? '📝 Exam' : '🧪 Practice';
+  showScreen('quiz-screen');
+  renderQ();
+}
+
+function renderQ() {
+  const q = quizQs[curIdx];
+  document.getElementById('q-num').textContent = curIdx + 1;
+  document.getElementById('prog-fill').style.width = (curIdx / quizQs.length * 100) + '%';
+  document.getElementById('q-sec-tag').textContent = q.s.replace('Section ','§');
+  document.getElementById('q-text').textContent = q.q;
+
+  const letters = ['A','B','C','D'];
+  const opts = shuffle(q.o.map((t,i) => ({t,orig:i})));
+  q._opts = opts;
+  q._corr = opts.findIndex(o => o.orig === q.a);
+
+  const c = document.getElementById('opts-container');
+  c.innerHTML = '';
+  opts.forEach((o,i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt'; btn.dataset.i = i;
+    btn.innerHTML = `<span class="opt-ltr">${letters[i]}</span><span class="opt-txt">${esc(o.t)}</span>`;
+    btn.addEventListener('touchstart', () => { if(!answered) btn.classList.add('hover-state'); }, {passive:true});
+    btn.addEventListener('touchend', () => btn.classList.remove('hover-state'), {passive:true});
+    btn.onclick = () => pickOpt(i);
+    c.appendChild(btn);
+  });
+
+  const fp = document.getElementById('feedback-pill');
+  fp.className = 'feedback-pill'; fp.style.display = 'none';
+  document.getElementById('btn-skip').style.display = 'flex';
+  document.getElementById('btn-next').style.display = 'none';
+  answered = false;
+}
+
+function pickOpt(idx) {
+  if (answered) return;
+  answered = true;
+  const q = quizQs[curIdx];
+  userAns[curIdx] = { chosen: idx, correct: q._corr, q };
+  document.querySelectorAll('.opt').forEach(b => { b.disabled = true; b.classList.remove('hover-state'); });
+
+  if (quizMode === 'practice') {
+    const btns = document.querySelectorAll('.opt');
+    if (idx === q._corr) {
+      btns[idx].classList.add('correct');
+      showFeedback(true);
+    } else {
+      btns[idx].classList.add('wrong');
+      btns[q._corr].classList.add('correct');
+      showFeedback(false);
+    }
+  }
+  document.getElementById('btn-skip').style.display = 'none';
+  const nb = document.getElementById('btn-next');
+  nb.style.display = 'flex';
+  nb.textContent = curIdx < quizQs.length - 1 ? 'Next →' : 'See Results';
+}
+
+function showFeedback(ok) {
+  const fp = document.getElementById('feedback-pill');
+  fp.className = 'feedback-pill ' + (ok ? 'correct' : 'wrong');
+  fp.innerHTML = ok ? '✓ &nbsp;Correct!' : '✗ &nbsp;Incorrect';
+}
+
+function nextQ() {
+  if (curIdx < quizQs.length - 1) { curIdx++; renderQ(); }
+  else showResults();
+}
+
+function abandonQuiz() {
+  if (confirm('Quit this quiz?')) { showScreen('menu-screen'); }
+}
+
+/* ══════════════════════════════════════════════
+   RESULTS
+══════════════════════════════════════════════ */
+function showResults() {
+  showScreen('result-screen');
+  let ok=0, bad=0, skip=0;
+  const secSt = {};
+  quizQs.forEach((q,i) => {
+    if (!secSt[q.s]) secSt[q.s]={ok:0,bad:0,skip:0};
+    const a = userAns[i];
+    if (!a) { skip++; secSt[q.s].skip++; }
+    else if (a.chosen===a.correct) { ok++; secSt[q.s].ok++; }
+    else { bad++; secSt[q.s].bad++; }
+  });
+  const pct = Math.round(ok / quizQs.length * 100);
+  const pass = pct >= 70;
+
+  document.getElementById('r-emoji').textContent   = pass ? '🏆' : '📚';
+  document.getElementById('r-pct').textContent     = pct + '%';
+  document.getElementById('r-pct').className       = 'result-pct ' + (pass?'pass':'fail');
+  document.getElementById('r-verdict').textContent = pass ? 'Passed — great work!' : 'Keep studying, you\'re getting there.';
+  document.getElementById('r-correct').textContent = ok;
+  document.getElementById('r-wrong').textContent   = bad;
+  document.getElementById('r-skip').textContent    = skip;
+
+  // Section breakdown
+  const bl = document.getElementById('breakdown-list'); bl.innerHTML = '';
+  Object.entries(secSt).forEach(([sec, st]) => {
+    const t = st.ok+st.bad+st.skip;
+    const p = t ? Math.round(st.ok/t*100) : 0;
+    const col = p>=70?'var(--green)':p>=50?'var(--amber)':'var(--red)';
+    const d = document.createElement('div'); d.className='bk-row';
+    d.innerHTML=`<div class="bk-top"><span class="bk-name">${sec}</span><span class="bk-pct" style="color:${col}">${p}%</span></div><div class="bk-bar"><div class="bk-fill" style="width:${p}%;background:${col}"></div></div>`;
+    bl.appendChild(d);
+  });
+
+  // Review
+  const rl = document.getElementById('review-list'); rl.innerHTML = '';
+  const letters=['A','B','C','D'];
+  quizQs.forEach((q,i) => {
+    const a = userAns[i];
+    const isOk = a && a.chosen===a.correct;
+    const cls = !a?'s':isOk?'c':'w';
+    const d = document.createElement('div'); d.className=`rv-item ${cls}`;
+    let ansHtml = '';
+    if (!a) ansHtml = `<span class="rv-chip skip">— Skipped</span>`;
+    else if (isOk) ansHtml = `<span class="rv-chip correct">✓ ${esc(q._opts[a.chosen].t.substring(0,70))}${q._opts[a.chosen].t.length>70?'…':''}</span>`;
+    else ansHtml = `<span class="rv-chip wrong">✗ ${esc(q._opts[a.chosen].t.substring(0,60))}${q._opts[a.chosen].t.length>60?'…':''}</span><span class="rv-chip correct" style="margin-top:2px">✓ ${esc(q._opts[a.correct].t.substring(0,60))}${q._opts[a.correct].t.length>60?'…':''}</span>`;
+    d.innerHTML=`<div class="rv-num">${i+1} · ${q.s.replace('Section ','§')}</div><div class="rv-q">${esc(q.q)}</div><div class="rv-ans">${ansHtml}</div>`;
+    rl.appendChild(d);
+  });
+
+  // Reset review visibility
+  document.getElementById('review-wrap').classList.add('hidden');
+  document.getElementById('review-toggle-btn').textContent = '📋 Review answers';
+}
+
+let reviewOpen = false;
+function toggleReview() {
+  reviewOpen = !reviewOpen;
+  document.getElementById('review-wrap').classList[reviewOpen?'remove':'add']('hidden');
+  document.getElementById('review-toggle-btn').textContent = reviewOpen ? '🙈 Hide review' : '📋 Review answers';
+}
+
+function goMenu() {
+  reviewOpen = false;
+  showScreen('menu-screen');
+}
+
+/* ══════════════════════════════════════════════
+   UTILS
+══════════════════════════════════════════════ */
+function shuffle(a) {
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* ══════════════════════════════════════════════
+   INIT — restore session on reload
+══════════════════════════════════════════════ */
+(async function init() {
+  const saved = sessionStorage.getItem('_s');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      const res = await fetch('/api/verify', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({...parsed, deviceId: DEVICE_ID})
+      });
+      const d = await res.json();
+      if (d.valid) {
+        SESSION = parsed;
+        await loadQuestions();
+        document.getElementById('key-label').textContent = SESSION.key;
+        buildSections();
+        startPolling();
+        showScreen('menu-screen');
+        return;
+      }
+    } catch(_) {}
+    sessionStorage.removeItem('_s');
+  }
+  showScreen('login-screen');
+})();
+</script>
+</body>
+</html>
